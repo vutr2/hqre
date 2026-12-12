@@ -1,0 +1,213 @@
+{
+  "problem": "problems/example",
+  "project_root": ".",
+  "database": "state/research.db",
+  "lock_file": "state/writer.lock",
+  "research_documents": {
+    "directory": "research",
+    "priority": [
+      "notes.pdf"
+    ],
+    "extra_context_files": [
+      "RESEARCH.md"
+    ],
+    "max_context_chars": 100000,
+    "full_priority_documents": true
+  },
+  "researcher": {
+    "provider": "openai-codex-cli",
+    "binary": "auto",
+    "model": "gpt-6.2-astra",
+    "reasoning_effort": "ultra",
+    "sandbox_mode": "read-only",
+    "timeout_seconds": 3600
+  },
+  "reviewer": {
+    "provider": "claude-code-cli",
+    "binary": "auto",
+    "model": "claude-opus-5-5",
+    "effort": "max",
+    "allowed_tools": [
+      "Read",
+      "Grep",
+      "Glob"
+    ],
+    "max_budget_usd": null,
+    "timeout_seconds": 3600
+  },
+  "workflow": {
+    "default_rounds": 1,
+    "max_rounds_hard_limit": 10,
+    "max_review_cycles": 3,
+    "max_session_minutes": 180,
+    "stall_similarity_threshold": 0.6,
+    "formalize_only_after_valid": true,
+    "max_lean_fix_attempts": 2
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_rev": "v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "checker_toolchain": "leanprover/lean4:v4.36.0",
+    "trusted_library": "HamiltonianQuantum",
+    "legacy_libraries": [],
+    "challenge_module": "HQChallenge",
+    "challenge_file": "verification/HQChallenge.lean",
+    "research_dir": "HQResearch",
+    "research_namespace": "HamiltonianQuantum.Research",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "allowed_import_prefixes": [
+      "Mathlib",
+      "HamiltonianQuantum",
+      "HQResearch"
+    ],
+    "build_timeout_seconds": 1800,
+    "check_timeout_seconds": 1800,
+    "export_dir": "verification/out",
+    "lean4export": "tools/lean4export/.lake/build/bin/lean4export",
+    "con_leche_compare": "tools/con-leche/.lake/build/bin/con-leche",
+    "external_kernels": {
+      "con-ron": [
+        "tools/con-ron/target/release/con-ron",
+        "{export}"
+      ],
+      "nanoda": [
+        "tools/nanoda_lib/target/release/nanoda_bin",
+        "{nanoda_config}"
+      ],
+      "con-leche-bundled": [
+        "{toolchain_bin:v4.36.0}/con-leche",
+        "{export}"
+      ],
+      "con-ron-bundled": [
+        "{toolchain_bin:v4.36.0}/con-ron",
+        "{export}"
+      ],
+      "nanoda-bundled": [
+        "{toolchain_bin:v4.36.0}/nanoda_bin",
+        "{nanoda_config}"
+      ]
+    },
+    "final_target": "HamiltonianQuantum.erdosStraus",
+    "final_target_type": "∀ (n : ℕ), 2 ≤ n → ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧ 4 / (n : ℚ) = 1 / x + 1 / y + 1 / z",
+    "open_targets": [
+      "ErdosStraus"
+    ],
+    "final_target_challenge": "verification/HQFinalTarget.lean",
+    "comparator_vm": {
+      "provider": "lima",
+      "instance": "hq-verify",
+      "auto_start": true,
+      "stop_after": true,
+      "timeout_seconds": 3600
+    },
+    "lean4lean": "tools/lean4lean/.lake/build/bin/lean4lean",
+    "research_exclude": [
+      "DryRun"
+    ],
+    "approved_dir": "HQApproved"
+  },
+  "rag": {
+    "mode": "rag",
+    "database": "state/knowledge.db",
+    "chars_per_token": 2.3,
+    "researcher_budget_tokens": 11750,
+    "reviewer_budget_tokens": 9150,
+    "checkpoint_budget_tokens": 3250,
+    "request_budget_tokens": 5200,
+    "k_semantic": 24,
+    "k_lexical": 24,
+    "dependency_depth": 2,
+    "embed_max_chars": 4000,
+    "chunking": {
+      "max_chars": 1800,
+      "child_chars": 1200,
+      "lead_chars": 450
+    },
+    "embedding": {
+      "backend": "sentence_transformers",
+      "model": "BAAI/bge-m3",
+      "local_files_only": true,
+      "max_seq_length": 1024,
+      "batch_size": 16,
+      "allow_fallback": true,
+      "fastembed_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "cache_dir": "state/models",
+      "hashing_dim": 2048
+    },
+    "sources": {
+      "documents": "research",
+      "extra": [
+        "RESEARCH.md"
+      ],
+      "lean": [
+        "HamiltonianQuantum/Definitions.lean",
+        "verification/HQChallenge.lean"
+      ]
+    },
+    "fusion_weights": {
+      "semantic": 1.0,
+      "lexical": 0.5,
+      "exact": 1.5
+    },
+    "rrf_k": 60,
+    "_calibration_note": "2026-12-02 live measurement: GPT 2.34 chars/token, Claude Opus 1.46 chars/token (Vietnamese + math); budgets scaled so the character budgets are unchanged"
+  },
+  "external_audit": {
+    "workspace": "~/code/HamiltonianQuantum-Audit",
+    "eligible_statuses": [
+      "FORMALIZATION_PENDING",
+      "INFORMALLY_PROVED",
+      "FORMALLY_VERIFIED"
+    ],
+    "critical_markers": [],
+    "critical_obligations": [],
+    "package_dir": "audits",
+    "package_extensions": [
+      ".txt",
+      ".json",
+      ".lean",
+      ".md"
+    ],
+    "package_python_dirs": [
+      "candidate"
+    ],
+    "package_skip_dirs": [
+      "lean-source",
+      "provenance/agents"
+    ],
+    "package_skip_files": [
+      "provenance/config.json"
+    ],
+    "max_package_file_bytes": 1000000,
+    "max_report_bytes": 2000000,
+    "context_budget_tokens": 3000
+  },
+  "statement_audit": {
+    "significant_classifications": [
+      "new_lemma",
+      "conditional_result"
+    ],
+    "eligible_statuses": [
+      "INFORMALLY_PROVED",
+      "FORMALIZATION_PENDING",
+      "FORMALLY_VERIFIED"
+    ],
+    "critical_markers": [],
+    "critical_obligations": [],
+    "independent_spec_dir": "HQIndependentSpecs",
+    "bridge_dir": "HQSpecBridges",
+    "certificate_dir": "HQComparisons",
+    "comparison_timeout_seconds": 1800,
+    "leak_ngram": 8
+  },
+  "approval": {
+    "approved_dir": "HQApproved",
+    "approved_namespace": "HamiltonianQuantum.Research.Approved",
+    "note": "The approval trust anchor is fixed at ~/.hq-approval/allowed_signers (human-maintained, outside the repository); it is deliberately NOT configurable here."
+  }
+}

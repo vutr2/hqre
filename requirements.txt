@@ -1,0 +1,7 @@
+# Python >= 3.11. Install into the project venv:  python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+pypdf>=7.0
+fonttools>=4.0   # lets pypdf decode LaTeX (CFF Type1) fonts in the dossiers
+pytest>=9.0
+numpy>=2.0
+sentence-transformers>=6.0   # RAG embeddings: BAAI/bge-m3 from the local Hugging Face cache (pulls torch)
+fastembed>=0.9               # fallback embedder (multilingual MiniLM, ONNX)

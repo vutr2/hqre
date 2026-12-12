@@ -1,0 +1,116 @@
+{
+  "title": "Erdős–Straus conjecture (example problem pack)",
+  "description": "Example pack shipped with the engine: for every integer n ≥ 2, 4/n is a sum of three unit fractions. Elementary, open, and unrelated to any private research. Replace this directory (or point config.json \"problem\" elsewhere) to run the engine on another problem.",
+  "obligations": [
+    {
+      "id": "OBL-ES-1",
+      "priority": 10,
+      "title": "Erdős–Straus conjecture (ErdosStraus)",
+      "statement": "For every integer n ≥ 2 there are positive integers x, y, z with 4/n = 1/x + 1/y + 1/z. Lean: HamiltonianQuantum.ErdosStraus. OPEN."
+    },
+    {
+      "id": "OBL-ES-2",
+      "priority": 20,
+      "title": "Reduction to primes",
+      "statement": "Show that a decomposition for n yields one for every multiple of n, so the conjecture reduces to prime n."
+    },
+    {
+      "id": "OBL-ES-3",
+      "priority": 30,
+      "title": "Covering residue classes",
+      "statement": "Give explicit parametric decompositions, with complete proofs, covering residue classes of n modulo M (e.g. n ≡ 3 mod 4, n ≡ 2 mod 3)."
+    },
+    {
+      "id": "OBL-ES-4",
+      "priority": 40,
+      "title": "Hard residue classes",
+      "statement": "Characterise the residue classes modulo 840 that no polynomial identity can cover (Mordell: n ≡ 1, 121, 169, 289, 361, 529 mod 840) and state what remains open."
+    }
+  ],
+  "critical_obligations": [
+    "OBL-ES-1"
+  ],
+  "critical_markers": [
+    "ErdosStraus",
+    "Erdős–Straus conjecture"
+  ],
+  "critical_lemmas": [],
+  "final_markers": [
+    "final Erdős–Straus"
+  ],
+  "rag_benchmark": {
+    "queries": [
+      [
+        "reduction of the conjecture to prime denominators",
+        [
+          "prime"
+        ]
+      ],
+      [
+        "parametric identity for n congruent to 3 modulo 4",
+        [
+          "mod 4",
+          "modulo 4"
+        ]
+      ],
+      [
+        "Mordell residue classes modulo 840",
+        [
+          "840",
+          "Mordell"
+        ]
+      ],
+      [
+        "polynomial identities cannot cover square residues",
+        [
+          "square",
+          "quadratic residue"
+        ]
+      ]
+    ],
+    "notation": [
+      [
+        "ErdosStraus",
+        [
+          "ErdosStraus"
+        ]
+      ],
+      [
+        "4/n = 1/x + 1/y + 1/z",
+        [
+          "unit fraction"
+        ]
+      ]
+    ],
+    "claims": [
+      {
+        "title": "Multiples inherit decompositions",
+        "statement": "If 4/n = 1/x + 1/y + 1/z then 4/(mn) = 1/(mx) + 1/(my) + 1/(mz) for every m ≥ 1.",
+        "assumptions": [
+          {
+            "text": "m ≥ 1",
+            "kind": "conditional_hypothesis"
+          }
+        ],
+        "depends_on": [
+          "ErdosStraus"
+        ],
+        "proof": "Divide the identity by m."
+      },
+      {
+        "title": "Residue class n ≡ 3 (mod 4)",
+        "statement": "If n = 4k + 3 then 4/n = 1/(k+1) + 1/(2(k+1)n) + 1/(2(k+1)n).",
+        "assumptions": [
+          {
+            "text": "n ≡ 3 (mod 4)",
+            "kind": "conditional_hypothesis"
+          }
+        ],
+        "depends_on": [
+          "OBL-ES-3"
+        ],
+        "proof": "4/n − 1/(k+1) = (4(k+1) − n)/((k+1)n) = 1/((k+1)n); split the last term into two equal halves."
+      }
+    ]
+  }
+}

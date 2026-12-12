@@ -1,0 +1,47 @@
+# --- Research content: never commit to this public engine repository ---
+# (research Lean libraries, proofs, audits and documents live in a separate private repository)
+/research/
+/audits/
+/state/
+/HamiltonianQuantum/
+/HamiltonianQuantum.lean
+/HQResearch/
+/HQIndependentSpecs/
+/HQSpecBridges/
+/HQComparisons/
+/HQApproved/
+/verification/*.lean
+/verification/out/
+/RESEARCH.md
+*.pdf
+*.tex
+*.ndjson
+*.ndjson.zst
+
+# --- Secrets / credentials ---
+.env
+.env.*
+*.pem
+*.key
+auth.json
+credentials*.json
+.codex/
+.claude/settings.local.json
+.hq-approval/
+*_sk
+signing_key*
+
+# --- Build artifacts ---
+.lake/
+tools/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.log
+*.db
+*.db-journal
+*.tar.gz
+*.zip
+*.olean
